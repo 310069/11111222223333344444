@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小龍的魔法書 V3</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4a4e69;
+            --accent: #9a8c98;
+            --bg: #fdfaf6;
+            --magic-gold: #d4a373;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        body { font-family: "Microsoft JhengHei", sans-serif; margin: 0; background: var(--bg); color: #333; overflow-x: hidden; }
+
+        header {
+            background: rgba(74, 78, 105, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 2px; }
+        .nav { display: flex; list-style: none; padding: 0; margin: 0; }
+        .nav-item { margin-left: 20px; font-weight: bold; cursor: pointer; padding: 10px; transition: 0.3s; }
+        .nav-item:hover { color: var(--magic-gold); }
+
+        .container { max-width: 1100px; margin: 50px auto; padding: 0 20px; }
+        
+        .category-section { margin-bottom: 60px; }
+        .category-title { 
+            font-size: 1.8rem; color: var(--primary); margin-bottom: 30px; 
+            border-left: 6px solid var(--magic-gold); padding-left: 15px;
+        }
+
+        /* 水平卡片設計 */
+        .report-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        
+        .report-card {
+            display: flex;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            height: 140px; /* 固定高度讓縮圖整齊 */
+        }
+
+        .report-card:hover { transform: scale(1.02); box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+
+        .report-img {
+            width: 140px; /* 縮圖寬度 */
+            min-width: 140px;
+            background: #eee;
+            overflow: hidden;
+        }
+
+        .report-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 讓圖片填滿縮圖區域且不變形 */
+        }
+
+        .report-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .report-info h3 { margin: 0 0 8px 0; font-size: 1.2rem; color: #2c3e50; }
+        .report-info p { margin: 0; font-size: 0.9rem; color: #666; line-height: 1.4; }
+        .magic-link { 
+            margin-top: 10px; font-size: 0.85rem; font-weight: bold; 
+            color: var(--magic-gold); display: flex; align-items: center; 
+        }
+
+        /* 手機版調整 */
+        @media (max-width: 600px) {
+            .report-card { height: auto; }
+            .report-img { width: 100px; min-width: 100px; }
+            header { padding: 0 2%; font-size: 0.9rem; }
+        }
+
+        footer { text-align: center; padding: 40px; background: var(--primary); color: white; margin-top: 80px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">✨ 小龍的魔法書</div>
+    <div class="nav">
+        <div class="nav-item">自主學習</div>
+        <div class="nav-item">探究</div>
+        <div class="nav-item">科目延伸</div>
+    </div>
+</header>
+
+<div class="container">
+
+    <section class="category-section" data-aos="fade-up">
+        <div class="category-title">自主學習</div>
+        <div class="report-grid">
+            <a href="https://drive.google.com/file/d/1BLQp_YwzvBMQ1EGHSptBdOSrSstkpBiq/view" target="_blank" class="report-card">
+                <div class="report-img"><img src="https://lh3.googleusercontent.com/d/1BLQp_YwzvBMQ1EGHSptBdOSrSstkpBiq" alt="營養"></div>
+                <div class="report-info">
+                    <h3>自主學習：營養學報告</h3>
+                    <p>深度探討日常營養與健康的關聯...</p>
+                    <div class="magic-link">查看報告 PPT ➜</div>
+                </div>
+            </a>
+            <a href="https://drive.google.com/file/d/1dpdQnM1cmcrcEXcJj23ksrtAhAP2ykDL/view" target="_blank" class="report-card">
+                <div class="report-img"><img src="https://lh3.googleusercontent.com/d/1dpdQnM1cmcrcEXcJj23ksrtAhAP2ykDL" alt="蔬果加工"></div>
+                <div class="report-info">
+                    <h3>蔬果加工報告</h3>
+                    <p>實作紀錄與蔬果處理的實驗分析...</p>
+                    <div class="magic-link">查看報告 PPT ➜</div>
+                </div>
+            </a>
+            <a href="https://drive.google.com/file/d/1CNoDGUqpFgi2YYEuhn7mS9XNuI9MAnSG/view" target="_blank" class="report-card">
+                <div class="report-img"><img src="https://lh3.googleusercontent.com/d/1CNoDGUqpFgi2YYEuhn7mS9XNuI9MAnSG" alt="醫學營隊"></div>
+                <div class="report-info">
+                    <h3>醫學相關營隊紀錄</h3>
+                    <p>走出校園，探索醫學領域的專業成長...</p>
+                    <div class="magic-link">查看報告 PPT ➜</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="category-section" data-aos="fade-up">
+        <div class="category-title">探究</div>
+        <div class="report-grid">
+            <a href="https://drive.google.com/file/d/1U5uxjaKjWM4wWr4LtL9kmISBK7syRo3r/view" target="_blank" class="report-card">
+                <div class="report-img"><img src="https://lh3.googleusercontent.com/d/1U5uxjaKjWM4wWr4LtL9kmISBK7syRo3r" alt="探究與實作"></div>
+                <div class="report-info">
+                    <h3>探究與實作成果</h3>
+                    <p>物理/化學跨學科的探究歷程與實驗結論...</p>
+                    <div class="magic-link">查看報告 PPT ➜</div>
+                </div>
+            </a>
+            <a href="https://drive.google.com/file/d/1UEbTnrr8-P9m-pIaAdYPeyREqC19w5kC/view" target="_blank" class="report-card">
+                <div class="report-img"><img src="https://lh3.googleusercontent.com/d/1UEbTnrr8-P9m-pIaAdYPeyREqC19w5kC" alt="骨牌比賽"></div>
+                <div class="report-info">
+                    <h3>高二骨牌比賽紀錄</h3>
+                    <p>團隊合作與物理原理的精準應用...</p>
+                    <div class="magic-link">查看報告 PPT ➜</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="category-section" data-aos="fade-up">
+        <div class="category-title">科目延伸</div>
+        <div class="report-grid">
+            <a href="https://drive.google.com/file/d/1mii-dhymV1mSH_chrA2lDDFfxR2egHvT/view" target="_blank" class="report-card">
+                <div class="report-img"><img src="https://lh3.googleusercontent.com/d/1mii-dhymV1mSH_chrA2lDDFfxR2egHvT" alt="選修生物"></div>
+                <div class="report-info">
+                    <h3>選修生物 1</h3>
+                    <p>深入探討生物學核心概念的延伸學習...</p>
+                    <div class="magic-link">查看報告 PPT ➜</div>
+                </div>
+            </a>
+            <a href="https://drive.google.com/file/d/1fcWpFNknNp4wrdjg6S929IdsBgVj3N-G/view" target="_blank" class="report-card">
+                <div class="report-img"><img src="https://lh3.googleusercontent.com/d/1fcWpFNknNp4wrdjg6S929IdsBgVj3N-G" alt="英文戲劇"></div>
+                <div class="report-info">
+                    <h3>英文戲劇專案</h3>
+                    <p>語文表達與舞台藝術的完美結合...</p>
+                    <div class="magic-link">查看報告 PPT ➜</div>
+                </div>
+            </a>
+            <a href="https://drive.google.com/file/d/1vRDUiJX49vx9UqElPHq6RVWPb95SZSqy/view" target="_blank" class="report-card">
+                <div class="report-img"><img src="https://lh3.googleusercontent.com/d/1vRDUiJX49vx9UqElPHq6RVWPb95SZSqy" alt="歷史校外教學"></div>
+                <div class="report-info">
+                    <h3>歷史校外教學紀錄</h3>
+                    <p>實地走訪，感受歷史現場的震撼與思考...</p>
+                    <div class="magic-link">查看報告 PPT ➜</div>
+                </div>
+            </a>
+            <a href="https://drive.google.com/file/d/1NaJC_r5gr5XfXEbxjlBdhCugFaqviG07/view" target="_blank" class="report-card">
+                <div class="report-img"><img src="https://lh3.googleusercontent.com/d/1NaJC_r5gr5XfXEbxjlBdhCugFaqviG07" alt="英文作文"></div>
+                <div class="report-info">
+                    <h3>英文作文選修</h3>
+                    <p>從構思到成文，精進英文寫作的邏輯與修辭...</p>
+                    <div class="magic-link">查看報告 PPT ➜</div>
+                </div>
+            </a>
+            <a href="https://drive.google.com/file/d/1dpdQnM1cmcrcEXcJj23ksrtAhAP2ykDL/view" target="_blank" class="report-card">
+                <div class="report-img"><img src="https://lh3.googleusercontent.com/d/1dpdQnM1cmcrcEXcJj23ksrtAhAP2ykDL" alt="名人介紹"></div>
+                <div class="report-info">
+                    <h3>音樂課：名人介紹</h3>
+                    <p>跨界探索，了解音樂巨擘的人生與貢獻...</p>
+                    <div class="magic-link">查看報告 PPT ➜</div>
+                </div>
+            </a>
+            <a href="https://drive.google.com/file/d/1GyFwuRrqOJsN5JCkoRA7_CP9UmWrFnSi/view" target="_blank" class="report-card">
+                <div class="report-img"><img src="https://lh3.googleusercontent.com/d/1GyFwuRrqOJsN5JCkoRA7_CP9UmWrFnSi" alt="多元選修"></div>
+                <div class="report-info">
+                    <h3>多元選修課程成果</h3>
+                    <p>跨領域探索，培養多元職能的學習紀錄...</p>
+                    <div class="magic-link">查看報告 PPT ➜</div>
+                </div>
+            </a>
+            <a href="https://drive.google.com/file/d/1h5THzvXYC85xN8hsDIT4iP6SqVgJ6PNx/view" target="_blank" class="report-card">
+                <div class="report-img"><img src="https://lh3.googleusercontent.com/d/1h5THzvXYC85xN8hsDIT4iP6SqVgJ6PNx" alt="波妞"></div>
+                <div class="report-info">
+                    <h3>藝術欣賞：崖上的波妞</h3>
+                    <p>動畫藝術與情感層面的深度賞析...</p>
+                    <div class="magic-link">查看報告 PPT ➜</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    ✨ 小龍的魔法書 | 2026 學習歷程作品集 ✨<br>
+    每一頁都是成長的印記
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 1000, once: false });
+</script>
+
+</body>
+</html>
